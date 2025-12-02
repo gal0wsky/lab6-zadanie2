@@ -1,5 +1,10 @@
 name: Just run
-on: workflow_dispatch
+on:
+  push:
+  workflow_dispatch:
+
+env:
+  SCRIPT_NAME: script.py
 
 jobs:
   run-it:
@@ -8,4 +13,4 @@ jobs:
       - uses: actions/checkout@v4
 
       - name: Run script
-        run: python3 script.py
+        run: python3 ${{ env.SCRIPT_NAME }}
